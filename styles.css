@@ -1,0 +1,422 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    background-image: url('Assets/background.jpg');
+}
+
+.container {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+}
+
+/* Warning Box */
+.warning-box {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(128, 128, 128, 0.95);
+    padding: 40px 250px;
+    text-align: left;
+    z-index: 10;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    width: 100%;
+}
+
+.warning-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.warning-icon {
+    width: 30px;
+    height: 30px;
+    filter: brightness(0) invert(1);
+}
+
+.warning-header h1 {
+    color: white;
+    font-size: 28px;
+    font-weight: 400;
+    margin: 0;
+}
+
+.warning-content {
+    color: white;
+    margin-bottom: 25px;
+}
+
+.intro-text {
+    font-size: 15px;
+    margin-bottom: 10px;
+    font-weight: 400;
+}
+
+.detail-text {
+    font-size: 14px;
+    line-height: 1.6;
+    font-weight: 300;
+}
+
+.update-button {
+    background-color: transparent;
+    color: white;
+    border: 2px solid white;
+    padding: 12px 30px;
+    font-size: 14px;
+    font-family: 'Open Sans', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 400;
+}
+
+.update-button:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Browser Grid */
+.browsers-grid {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+}
+
+.browser-card {
+    flex: 1;
+    padding: 40px 20px;
+    text-align: center;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+}
+
+.browser-card:first-child {
+    align-items: flex-end;
+}
+
+.browser-card:last-child {
+    align-items: flex-start;
+}
+
+.browser-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+}
+
+.browser-card > * {
+    position: relative;
+    z-index: 2;
+}
+
+/* Chrome dan Opera lebih lebar */
+.browser-card.chrome,
+.browser-card.opera {
+    flex: 1.5;
+}
+
+/* Browser Colors with 77% opacity */
+.browser-card.chrome::before {
+    background-color: rgba(235, 186, 74, 0.33); /* #EBBA4A */
+}
+
+.browser-card.firefox::before {
+    background-color: rgba(232, 160, 62, 0.33); /* #E8A03E */
+}
+
+.browser-card.edge::before {
+    background-color: rgba(90, 198, 250, 0.33); /* #5AC6FA */
+}
+
+.browser-card.safari::before {
+    background-color: rgba(69, 156, 227, 0.33); /* #459CE3 */
+}
+
+.browser-card.opera::before {
+    background-color: rgba(227, 99, 77, 0.33); /* #E3634D */
+}
+
+.browser-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.browser-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.browser-icon {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+}
+
+.browser-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.browser-card h3 {
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+.browser-card p {
+    color: white;
+    font-size: 13px;
+    font-weight: 300;
+    margin-bottom: 25px;
+}
+
+.download-btn {
+    background-color: transparent;
+    color: white;
+    border: 2px solid white;
+    padding: 10px 35px;
+    font-size: 14px;
+    font-family: 'Open Sans', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 400;
+}
+
+.download-btn .btn-icon {
+    display: none;
+}
+
+.download-btn .btn-text {
+    display: inline;
+}
+
+.download-btn:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    body {
+        background-color: #f0f0f0;
+        background-image: url('Assets/background.jpg');
+    }
+
+    .container {
+        height: auto;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .warning-box {
+        position: relative;
+        top: 0;
+        left: 0;
+        transform: none;
+        width: 100%;
+        padding: 30px 20px;
+        text-align: left;
+        order: 1;
+    }
+
+    .warning-header {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+
+    .browsers-grid {
+        flex-direction: column;
+        height: auto;
+        order: 2;
+    }
+    
+    .browser-card {
+        min-height: auto;
+        padding: 20px;
+        background-image: none !important;
+        align-items: stretch;
+        justify-content: flex-start;
+    }
+
+    .browser-card::before {
+        background-color: transparent !important;
+    }
+    
+    .browser-card.chrome,
+    .browser-card.opera {
+        flex: 1;
+    }
+
+    .browser-container {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        width: 100%;
+    }
+
+    .browser-icon {
+        width: 60px;
+        height: 60px;
+        margin-bottom: 0;
+        flex-shrink: 0;
+    }
+
+    .browser-info {
+        flex: 1;
+        text-align: left;
+        align-items: start;
+    }
+
+    .browser-card h3 {
+        margin-bottom: 4px;
+        font-size: 16px;
+    }
+
+    .browser-card p {
+        margin-bottom: 0;
+        font-size: 13px;
+    }
+
+    .download-btn {
+        width: 50px;
+        height: 50px;
+        padding: 0;
+        border: 0px;
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .download-btn .btn-text {
+        display: none;
+    }
+
+    .download-btn .btn-icon {
+        display: block;
+        width: 24px;
+        height: 24px;
+        filter: brightness(0) invert(1);
+    }
+
+    /* Individual browser card colors for mobile */
+    .browser-card.chrome {
+        background-color: rgba(235, 186, 74, 0.33) !important;
+    }
+
+    .browser-card.firefox {
+        background-color: rgba(232, 160, 62, 0.33) !important;
+    }
+
+    .browser-card.edge {
+        background-color: rgba(90, 198, 250, 0.33) !important;
+    }
+
+    .browser-card.safari {
+        background-color: rgba(69, 156, 227, 0.33) !important;
+    }
+
+    .browser-card.opera {
+        background-color: rgba(227, 99, 77, 0.33) !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .warning-header h1 {
+        font-size: 20px;
+    }
+    
+    .warning-box {
+        padding: 25px 20px;
+    }
+
+    .intro-text {
+        font-size: 14px;
+    }
+
+    .detail-text {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 480px) {
+    .warning-header {
+        gap: 12px;
+    }
+    
+    .warning-header h1 {
+        font-size: 18px;
+    }
+    
+    .warning-box {
+        padding: 20px 15px;
+    }
+    
+    .intro-text {
+        font-size: 13px;
+    }
+    
+    .detail-text {
+        font-size: 12px;
+    }
+    
+    .browser-icon {
+        width: 50px;
+        height: 50px;
+    }
+
+    .browser-card h3 {
+        font-size: 14px;
+    }
+
+    .browser-card p {
+        font-size: 12px;
+    }
+
+    .download-btn {
+        width: 45px;
+        height: 45px;
+    }
+
+    .download-btn img {
+        width: 20px;
+        height: 20px;
+    }
+
+    .update-button {
+        padding: 10px 20px;
+        font-size: 13px;
+    }
+}
